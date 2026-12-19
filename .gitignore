@@ -10,3 +10,5 @@ dist/
 *.sqlite*
 .DS_Store
 
+.neon
+.env.local
