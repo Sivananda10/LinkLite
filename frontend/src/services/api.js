@@ -1,4 +1,11 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+const configuredApiBase =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? "/api" : "https://linklite-backend-cyin.onrender.com/api");
+const normalizedApiBase = configuredApiBase.replace(/\/+$/, "");
+const API_BASE =
+  /^https?:\/\//i.test(normalizedApiBase) && !normalizedApiBase.endsWith("/api")
+    ? `${normalizedApiBase}/api`
+    : normalizedApiBase;
 
 function token() {
   return localStorage.getItem("linklite_token");
