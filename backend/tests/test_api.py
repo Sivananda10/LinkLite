@@ -65,7 +65,7 @@ def test_registration_login_and_protected_access():
 
 
 def test_deployed_frontend_cors_preflight():
-    origin = "https://linklite-frontend-jtif6hdzc-siva-5edc.vercel.app"
+    origin = "https://linklite-frontend-newdeployment-siva-5edc.vercel.app"
     response = client.options(
         "/api/auth/register",
         headers={
@@ -76,6 +76,18 @@ def test_deployed_frontend_cors_preflight():
     )
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == origin
+
+
+def test_cors_does_not_allow_unrelated_vercel_project():
+    response = client.options(
+        "/api/auth/register",
+        headers={
+            "Origin": "https://unrelated-project.vercel.app",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert response.status_code == 400
 
 
 def test_duplicate_policy_and_cross_user_access():

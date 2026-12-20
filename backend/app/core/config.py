@@ -1,7 +1,9 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-DEPLOYED_FRONTEND_ORIGIN = "https://linklite-frontend-jtif6hdzc-siva-5edc.vercel.app"
+DEPLOYED_FRONTEND_ORIGIN_REGEX = (
+    r"^https://(?:linklite-frontend(?:-[a-z0-9-]+)?-siva-5edc|linklite-frontend)\.vercel\.app$"
+)
 
 
 class Settings(BaseSettings):
@@ -19,9 +21,11 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         origins = [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
-        if DEPLOYED_FRONTEND_ORIGIN not in origins:
-            origins.append(DEPLOYED_FRONTEND_ORIGIN)
         return origins
+
+    @property
+    def cors_origin_regex(self) -> str:
+        return DEPLOYED_FRONTEND_ORIGIN_REGEX
 
 
 settings = Settings()
