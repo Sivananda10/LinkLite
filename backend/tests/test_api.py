@@ -64,6 +64,20 @@ def test_registration_login_and_protected_access():
     assert login.status_code == 401
 
 
+def test_deployed_frontend_cors_preflight():
+    origin = "https://linklite-frontend-jtif6hdzc-siva-5edc.vercel.app"
+    response = client.options(
+        "/api/auth/register",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == origin
+
+
 def test_duplicate_policy_and_cross_user_access():
     token_a = register("a@example.com")
     token_b = register("b@example.com")

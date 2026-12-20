@@ -1,6 +1,9 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+DEPLOYED_FRONTEND_ORIGIN = "https://linklite-frontend-jtif6hdzc-siva-5edc.vercel.app"
+
+
 class Settings(BaseSettings):
     app_env: str = "development"
     app_secret_key: str = "replace-this-with-a-long-random-secret"
@@ -15,7 +18,10 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        if DEPLOYED_FRONTEND_ORIGIN not in origins:
+            origins.append(DEPLOYED_FRONTEND_ORIGIN)
+        return origins
 
 
 settings = Settings()

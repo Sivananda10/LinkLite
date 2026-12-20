@@ -59,6 +59,8 @@ Open `http://localhost:5173`.
 
 The custom-link preview uses `VITE_PUBLIC_BASE_URL` (defaults to `http://localhost:8000` for local development). Set it to the public short-link host when deploying.
 
+The production frontend uses the deployed Render API URL from `frontend/.env.production`. The backend allows the deployed Vercel frontend origin and localhost; add any other frontend origins to `CORS_ORIGINS` as a comma-separated list.
+
 ## Tests
 
 ```powershell
